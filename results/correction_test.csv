@@ -1,0 +1,7 @@
+model,test,typical_error,mean_abs_error,r2
+Satellite as it is,random months hidden,32.732,23.406,0.663
+Regression,random months hidden,28.106,19.232,0.751
+Random forest with location,random months hidden,23.177,15.793,0.831
+Satellite as it is,whole cities hidden,32.732,23.406,0.663
+Regression,whole cities hidden,29.803,20.656,0.72
+Random forest with location,whole cities hidden,27.246,19.052,0.766

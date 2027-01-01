@@ -1,0 +1,47 @@
+{
+ "satellite_check": {
+  "stations": 19,
+  "cities": 13,
+  "station_months": 1126,
+  "r": 0.8379854346237505,
+  "r_without_season_and_place": 0.2777301867468783,
+  "cities_rank_correlation": 0.09090909090909093,
+  "cities_compared": 12
+ },
+ "districts": {
+  "districts_above_national": 64,
+  "districts_low_end_above_national": 64,
+  "lowest_district_times_who": 7.857399999999998,
+  "weighted_pm25": 67.33345838470616,
+  "weighted_dry": 111.37395114240361,
+  "weighted_monsoon": 32.773058911280174,
+  "weighted_ground_estimate": 73.87331266119772,
+  "error_range": [
+   0.7146957293318799,
+   1.4876034618550331
+  ],
+  "cities_in_range": 12,
+  "median_rank_width": 54.0
+ },
+ "what_varies": {
+  "month of the year": 0.7057109901412245,
+  "district": 0.05662433911589426,
+  "year": 0.06351165659807421,
+  "everything else": 0.174153014144807
+ },
+ "trend": {
+  "first_five_years": 45.85915799414706,
+  "last_five_years": 67.33345838470618
+ },
+ "no2": {
+  "centre_2025_vs_2022": -0.35195209403077166,
+  "jan_to_oct_same_method_2023_vs_2022": -0.07604010405787731,
+  "november_2023_vs_2022": -0.352216748768473
+ },
+ "exposure": {
+  "mud_floor_vs_pm25": -0.2697758552051366,
+  "mud_floor_vs_no2_2023_2026": -0.5073150640444214,
+  "solid_fuel_vs_pm25": -0.1904238551120187,
+  "solid_fuel_vs_no2_2023_2026": -0.29385634110780856
+ }
+}

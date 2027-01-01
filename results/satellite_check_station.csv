@@ -1,0 +1,17 @@
+station,city,ground,satellite,months,gap_percent
+Barishal,Barishal,69.0,70.7,74,2.5
+"Chattogram, Agrabad",Chattogram,62.9,77.8,47,23.8
+"Chattogram, Khulshi",Chattogram,56.3,84.0,43,49.3
+Cumilla,Cumilla,63.8,68.1,31,6.7
+"Dhaka, Darus Salam",Dhaka,91.6,79.3,116,-13.4
+"Dhaka, Farmgate",Dhaka,90.1,77.9,97,-13.5
+"Dhaka, Parliament",Dhaka,74.1,72.5,41,-2.2
+"Dhaka, US Embassy",Dhaka,90.7,78.0,97,-14.0
+Gazipur,Gazipur,91.3,83.2,81,-8.9
+Mymensingh,Mymensingh,96.5,57.5,37,-40.4
+Narayanganj,Narayanganj,102.4,78.6,77,-23.2
+Narsingdi,Narsingdi,67.6,80.1,32,18.4
+Rajshahi,Rajshahi,70.4,59.4,112,-15.6
+Rangpur,Rangpur,108.2,66.2,42,-38.8
+Savar,Savar,94.4,82.0,39,-13.1
+Sylhet,Sylhet,53.3,40.6,70,-23.9

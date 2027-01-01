@@ -1,0 +1,13 @@
+geopandas
+rasterio
+xarray
+netCDF4
+h5py
+fsspec
+aiohttp
+exactextract
+statsmodels
+scikit-learn
+matplotlib
+jupyter
+python-calamine

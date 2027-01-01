@@ -1,0 +1,13 @@
+days_ahead,season,days,inside_range,median_width
+1,All days,1801,0.898,66.005
+1,Dec to Feb,483,0.957,175.516
+1,Jun to Sep,579,0.862,33.46
+1,Other months,739,0.888,72.553
+3,All days,1767,0.903,84.984
+3,Dec to Feb,480,0.96,236.295
+3,Jun to Sep,570,0.889,43.979
+3,Other months,717,0.876,94.283
+7,All days,1731,0.908,88.655
+7,Dec to Feb,479,0.967,236.551
+7,Jun to Sep,560,0.891,46.428
+7,Other months,692,0.882,94.429
