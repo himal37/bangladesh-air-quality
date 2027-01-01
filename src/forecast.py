@@ -1,4 +1,4 @@
-"""Dhaka PM2.5 one, three and seven days ahead. Every month from 2019, learn from all days before it and forecast that month."""
+"""Dhaka PM2.5 one, three and seven days ahead. For every month from 2019, models are fitted on all earlier days."""
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor

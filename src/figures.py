@@ -74,7 +74,7 @@ def pm_maps(d):
         places(ax, CITIES)
     s = pd.read_csv(RESULTS / "districts.csv")
     dry, wet = (np.average(s[c], weights=s.population) for c in ("pm25_dry", "pm25_monsoon"))
-    finish(fig, "Winter air is more than three times as polluted as monsoon air",
+    finish(fig, "PM2.5 in the dry season and the monsoon",
            f"Average PM2.5, 2020 to 2024. The average resident breathes {dry:.0f} µg/m³ in the dry season and {wet:.0f} in the monsoon",
            "pm25_seasons.png", 0.9)
 
@@ -105,8 +105,8 @@ def check():
     ax.set(xlim=(0, 115), ylim=(-0.6, len(c) - 0.1), xlabel="Average PM2.5 over the same months, µg/m³")
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower center", ncols=2, bbox_to_anchor=(0.5, 0.98))
-    finish(fig, "The satellite is a weak guide to which city is worse",
-           "It reads far below the stations in Rangpur and Mymensingh, and above them in Chattogram", "satellite_check.png", 0.88, PM + MON)
+    finish(fig, "Satellite and ground PM2.5 by city",
+           "The satellite is far below the stations in Rangpur and Mymensingh, and above them in Chattogram", "satellite_check.png", 0.88, PM + MON)
 
 
 def ranks():
@@ -119,7 +119,7 @@ def ranks():
     ax.set_yticks(t.index, t.district, fontsize=7.5, color=INK)
     ax.set(xlim=(0, 130), ylim=(-0.8, 63.8), xlabel="PM2.5 at ground level, 2020 to 2024, µg/m³")
     ax.grid(axis="y", visible=False)
-    finish(fig, "Every district is above the limit, but their order is uncertain",
+    finish(fig, "Range of PM2.5 in each district",
            "Dot: satellite value moved to ground level. Bar: from the smallest to the largest error seen in 12 cities", "district_ranges.png", 0.94, PM + MON)
 
 
@@ -134,7 +134,7 @@ def trend():
         ax.annotate(f"{y[k]:.0f}", (k, y[k]), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=9.5)
     ax.set(ylim=(0, 90), xlim=(1997.4, 2024.8), ylabel="Yearly PM2.5, µg/m³")
     ax.grid(axis="x", visible=False)
-    finish(fig, "PM2.5 rose until about 2011 and has stayed high since",
+    finish(fig, "PM2.5 in Bangladesh since 1998",
            "Satellite estimate for the average resident, with 2022 census population in every year", "pm25_trend.png", 0.87)
 
 
@@ -144,7 +144,7 @@ def no2(d):
     n = pd.read_csv(DATA / "no2_district_month.csv", index_col=0, parse_dates=True)[:"2026-10"]
     fig, axes = plt.subplots(1, 2, figsize=(10, 5.6), width_ratios=(1, 1.25))
     im = raster(axes[0], a, extent, d, cmap=SECOND_MAP, vmin=0, vmax=15)
-    axes[0].set_title("Where: dry seasons, 2023 to 2026", loc="left", fontsize=10.5, fontweight="bold", color=INK)
+    axes[0].set_title("Dry seasons, 2023 to 2026", loc="left", fontsize=10.5, fontweight="bold", color=INK)
     places(axes[0], {k: CITIES[k] for k in ("Dhaka", "Chattogram", "Khulna", "Sylhet")})
     cb = fig.colorbar(im, ax=axes[0], orientation="horizontal", shrink=0.8, pad=0.02, aspect=30)
     cb.set_label("NO2, 10¹⁵ molecules/cm²", fontsize=8.5); cb.outline.set_visible(False)
@@ -160,8 +160,8 @@ def no2(d):
     ax.set(ylim=(0, 14), ylabel="NO2, 10¹⁵ molecules/cm²", xlim=(pd.Timestamp("2019-10-01"), pd.Timestamp("2027-01-15")))
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax.set_title("When: average of the last 12 months", loc="left", fontsize=10.5, fontweight="bold", color=INK)
-    finish(fig, "NO2 marks the traffic and industry belt around Dhaka",
+    ax.set_title("Average of the last 12 months", loc="left", fontsize=10.5, fontweight="bold", color=INK)
+    finish(fig, "NO2 over Bangladesh and its change since 2019",
            "It reads lower since 2023, but part of the drop may come from a change in the satellite processing", "no2.png", 0.88, S5P)
 
 
@@ -178,7 +178,7 @@ def exposure():
         ax.set_xticks(range(5), names, fontsize=8.5)
         ax.set_xlabel("Homes with a mud floor", fontsize=8.5)
         ax.set_yticks([]); ax.spines["left"].set_visible(False); ax.grid(visible=False)
-    finish(fig, "Better-off districts have dirtier outdoor air; poorer ones cook with more smoke",
+    finish(fig, "Outdoor PM2.5 and cooking fuel by poverty group",
            "64 districts in five groups with about equal numbers of people, by share of homes with a mud floor", "exposure.png", 0.84,
            PM + " " + S5P + " 2022 census, Bangladesh Bureau of Statistics.")
 
@@ -201,7 +201,7 @@ def forecast():
         ax.plot(s.days_ahead, s.mean_abs_error, color=c, linewidth=2, marker="o", markersize=8, markeredgecolor=PAPER, label=m)
     ax.set(ylim=(0, None), xticks=[1, 3, 7], xlabel="Days ahead", ylabel="Average error, µg/m³", xlim=(0.6, 7.4))
     ax.legend(loc="lower right", fontsize=8.5)
-    finish(fig, "Today's air and weather help for tomorrow, but not for next week",
+    finish(fig, "Forecast error for Dhaka by days ahead",
            f"Dhaka, US Embassy monitor. Test repeated for {f.test_months.max()} months from 2019. Left: one winter", "forecast.png", 0.87,
            "US Embassy monitor through OpenAQ and Kaggle. Weather: NOAA.")
 

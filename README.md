@@ -1,18 +1,18 @@
-# Air pollution in Bangladesh from space
+# Air pollution in Bangladesh from satellite and ground data
 
-How polluted is the air in each of Bangladesh's 64 districts, is it getting worse, and can bad days be forecast? This project uses 27 years of satellite PM2.5, 8 years of satellite NO2, and readings from 19 ground stations in 13 cities.
+This project estimates air pollution in the 64 districts of Bangladesh, its trend since 1998, and how far ahead polluted days in Dhaka can be forecast. It uses 27 years of satellite PM2.5, 8 years of satellite NO2, and readings from 19 ground stations in 13 cities.
 
-Personal practice project using methods I learned in my MS courses at East West University: Time Series, Regression Analysis and Machine Learning.
+Personal practice project applying methods from MS coursework at East West University: Time Series, Regression Analysis and Machine Learning.
 
 ## Main findings
 
-1. **All 64 districts are above the national PM2.5 limit** of 35 µg/m³ a year, even after allowing for satellite errors. The average resident breathes about 67 µg/m³, and even the cleanest district has almost 8 times the WHO guideline of 5.
-2. **The satellite is good at seasons and weak at places.** It follows the ground stations well through the year (correlation 0.84), but it hardly agrees with them on which city is worse (0.09 across 12 cities). In Rangpur and Mymensingh it reads about 40% too low.
-3. **So a ranking of districts is not reliable.** With these errors, Dhaka could be anywhere from 1st to 54th.
-4. **PM2.5 rose until about 2011 and has stayed high since.** It went from 46 µg/m³ in 1998 to 2002 to 67 in 2020 to 2024.
-5. **Better-off districts have dirtier outdoor air, but poorer ones cook with more smoke.** Where mud floors are most common, 93% of homes cook with solid fuel, against 30% where they are least common.
-6. **Today's air and weather help to forecast tomorrow, but not next week.** Seven days ahead, the usual value for the date is as good as any model.
-7. **NO2 around Dhaka reads about a third lower in 2025 than in 2022**, but part of the drop may come from a change in the satellite processing.
+1. All 64 districts are above the national PM2.5 limit of 35 µg/m³ a year, even after allowing for satellite errors. The average resident breathes about 67 µg/m³, and even the cleanest district has almost 8 times the WHO guideline of 5.
+2. The satellite follows the ground stations well through the year (correlation 0.84) but hardly agrees with them on which city is more polluted (0.09 across 12 cities). In Rangpur and Mymensingh it reads about 40% too low.
+3. A ranking of districts is therefore not reliable. With these errors, Dhaka could be anywhere from 1st to 54th.
+4. PM2.5 rose until about 2011 and has stayed high since. It went from 46 µg/m³ in 1998 to 2002 to 67 in 2020 to 2024.
+5. Outdoor air is more polluted in better-off districts, but solid fuel is used more in poorer ones. Where mud floors are most common, 93% of homes cook with solid fuel, against 30% where they are least common.
+6. Current air quality and weather improve the forecast for the next day but not for a week ahead. Seven days ahead, the usual value for the date is as good as any model.
+7. Measured NO2 around Dhaka is about a third lower in 2025 than in 2022, but part of the drop may come from a change in the satellite processing.
 
 ![PM2.5 by season](figures/pm25_seasons.png)
 ![Satellite and ground stations](figures/satellite_check.png)
@@ -32,7 +32,7 @@ Personal practice project using methods I learned in my MS courses at East West 
 | Regression | 28.1 (0.75) | 29.8 (0.72) |
 | Random forest with location | 23.2 (0.83) | 27.2 (0.77) |
 
-Hiding random months makes the models look better than they are. Hiding whole cities shows what to expect in a place with no station.
+The test with random months overstates how well the models work. The test with whole cities is closer to what can be expected in a place with no station.
 
 **Average forecast error for Dhaka, µg/m³, over 72 months from 2019**
 
@@ -45,7 +45,7 @@ Hiding random months makes the models look better than they are. Hiding whole ci
 | Random forest | 19.7 | 25.8 | 26.7 |
 | If the weather were known in advance | 17.1 | 20.3 | 21.2 |
 
-The last row uses weather nobody has in advance. It shows the most that a perfect weather forecast could add.
+The last row uses the actual weather of the forecast day, which is not available in advance. It shows the most that a perfect weather forecast could add.
 
 - One day ahead, the regression with weather catches 84% of the 612 very unhealthy days (125.5 µg/m³ or more), and 11% of its warnings are wrong.
 - The 90% ranges hold the true value on 90% of days, but on 96% in winter and 86% in the monsoon.
@@ -88,27 +88,27 @@ The satellite results come from public cloud copies, which need no account. Goog
 | District ranges | Errors in 12 cities applied to every district, with simulated ranks |
 | PM2.5 trend | Theil-Sen slope with a block bootstrap |
 | Exposure | Districts in five groups with about equal population, by share of homes with a mud floor |
-| Forecasts | Learned again every month from the days before it, then tested on that month. Ranges from conformal prediction |
+| Forecasts | Models refitted every month on all earlier days, then tested on that month. Ranges from conformal prediction |
 
 ## Limits
 
-- **Few cities have stations.** Ranges and the city comparison rest on 12 cities, and most stations are in city centres. Some station locations are approximate.
-- **The station files had errors.** Five stations had no dates, so I copied them from stations with matching readings. I checked the cleaned data against the US Embassy monitor: six stations in and near Dhaka have daily correlations from 0.86 to 0.96.
-- **The satellite product was adjusted with ground monitors**, which may include some of these. The match may look better than it is elsewhere.
-- **NO2 processing changed several times after 2022.** With the same method, January to October 2023 was 8% below 2022 and November was 35% below. Most of the later drop came after [version 2.6](https://www.temis.nl/airpollution/no2col/tropomi_no2_data_versions.php) in November 2023, which its producers say to use with care. The stations' own NO2 readings drift too much to settle it.
-- **Exposure is by district, not by home.** It does not show who breathes the worst air inside a city.
+- Few cities have stations. Ranges and the city comparison rest on 12 cities, and most stations are in city centres. Some station locations are approximate.
+- The station files had errors. Five stations had no dates, so the dates were copied from stations with matching readings. The cleaned data was checked against the US Embassy monitor: six stations in and near Dhaka have daily correlations from 0.86 to 0.96.
+- The satellite product was adjusted with ground monitors, which may include some of these. The match may look better than it is elsewhere.
+- NO2 processing changed several times after 2022. With the same method, January to October 2023 was 8% below 2022 and November was 35% below. Most of the later drop came after [version 2.6](https://www.temis.nl/airpollution/no2col/tropomi_no2_data_versions.php) in November 2023, which its producers say to use with care. The stations' own NO2 readings drift too much to settle it.
+- Exposure is by district, not by home. It does not show who breathes the worst air inside a city.
 - The 2022 population is used for every year.
 - Weather comes from one airport. The US Embassy monitor stopped sharing data in [March 2025](https://energyandcleanair.org/us-embassy-aq-data-halt/).
 
 ## Notebooks
 
-| Notebook | Question |
+| Notebook | Topic |
 |---|---|
-| [0. Earth Engine](notebooks/00_earth_engine.ipynb) | How do I get this kind of data from Google Earth Engine? |
-| [1. Satellite and ground](notebooks/01_satellite_and_ground.ipynb) | Can the satellite be trusted? |
-| [2. Trends](notebooks/02_trends.ipynb) | Is the air getting worse? |
-| [3. Forecasting](notebooks/03_forecasting.ipynb) | Can we forecast Dhaka's air? |
-| [4. Exposure](notebooks/04_exposure.ipynb) | Who breathes the dirtiest air? |
+| [0. Earth Engine](notebooks/00_earth_engine.ipynb) | Getting the data from Google Earth Engine |
+| [1. Satellite and ground](notebooks/01_satellite_and_ground.ipynb) | Comparing satellite and ground stations |
+| [2. Trends](notebooks/02_trends.ipynb) | Trends in PM2.5 and NO2 |
+| [3. Forecasting](notebooks/03_forecasting.ipynb) | Forecasting PM2.5 in Dhaka |
+| [4. Exposure](notebooks/04_exposure.ipynb) | Exposure by district |
 
 The statistical methods follow *An Introduction to Statistical Learning with Python* (James and others, 2023).
 

@@ -182,7 +182,7 @@ def no2_trend(no2):
 
 
 def exposure(t, d):
-    """Who breathes it? Districts in five groups with equal numbers of people, from fewest to most homes with a mud floor."""
+    """Exposure by poverty: districts in five groups with equal numbers of people, from fewest to most homes with a mud floor."""
     x = t.join(d[["urban", "solid_fuel", "mud_floor"]]).sort_values("mud_floor")
     middle = (x.population.cumsum() - x.population / 2) / x.population.sum()
     x["group"] = np.minimum((middle * 5).astype(int), 4) + 1
